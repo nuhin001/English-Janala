@@ -1,0 +1,110 @@
+console.log("main connected");
+
+// first main function
+
+function loadCategroies() {
+  fetch("https://openapi.programming-hero.com/api/levels/all")
+    .then((res) => res.json())
+    .then((res) => displayCategories(res.data)); //categories
+}
+
+// second function
+
+function loadWordsByLevels(id) {
+  fetch(`https://openapi.programming-hero.com/api/level/${id}`)
+    .then((res) => res.json())
+    .then((res) => displayWordsByLevels(res.data)); // words
+}
+
+// object of category api
+// {
+//     "id": 101,
+//     "level_no": 1,
+//     "lessonName": "Basic Vocabulary"
+// }
+
+// first display categories
+
+function displayCategories(categories) {
+  //   console.log(categories);
+
+  const categoryContainer = document.getElementById("category-container");
+
+  // using loop
+  for (let cat of categories) {
+    // console.log(cat);
+
+    // createing element
+    const categoryDiv = document.createElement("div");
+    categoryDiv.innerHTML = `
+    <button
+   class="flex px-4 py-3 font-semibold items-center text-[#422AD5] border border-[#422AD5] rounded
+  hover:bg-[#422AD5] hover:text-white transition duration-300">
+
+  <img
+    class="object-contain"
+    src="assets/fa-book-open.png"
+    alt=""
+  >
+  lesson-${cat.level_no}
+</button>
+    `;
+
+    // select button of each lessons
+    const button = categoryDiv.querySelector("button");
+
+    button.addEventListener("click", function () {
+      // console.log(cat.level_no);
+
+      const id = cat.level_no;
+
+      loadWordsByLevels(id);
+    });
+
+    // append element
+    categoryContainer.append(categoryDiv);
+  }
+}
+
+// second display level by words
+function displayWordsByLevels(words) {
+  const wordContainer = document.getElementById("word-container");
+  // console.log(wordContainer);
+
+  wordContainer.innerHTML = "";
+
+  for (let word of words) {
+    const wordCard = document.createElement("div");
+
+    wordCard.innerHTML = `
+  <div class="bg-white rounded-lg  p-20 flex flex-col items-center text-center mx-7 my-7">
+
+    <h2 class="text-2xl font-bold mb-3">${word.word}</h2>
+
+    <p class="text-lg mb-2">${word.meaning}</p>
+
+    <p class="text-gray-500 mb-8">${word.pronunciation}</p>
+
+    <div class="flex justify-between items-center w-full mt-auto">
+
+        <button class="btn btn-circle">
+            <img src="assets/fi-sr-info.png" alt="Information">
+        </button>
+
+        <button class="btn btn-circle">
+            <img src="assets/fi-sr-volume.png" alt="Volume">
+        </button>
+
+    </div>
+
+</div>
+        
+
+    `;
+       
+
+    wordContainer.append(wordCard);
+  }
+}
+
+loadCategroies();
