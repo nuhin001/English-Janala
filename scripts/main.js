@@ -22,7 +22,7 @@ function loadWordsByLevels(id) {
 
 const loadWordByDetails = (wordId) =>{
 
-  console.log(wordId);
+  // console.log(wordId);
 
   const url = `https://openapi.programming-hero.com/api/word/${wordId}`;
 
@@ -93,7 +93,7 @@ function displayWordsByLevels(words) {
 
   for (let word of words) {
 
-    console.log(word);
+    // console.log(word);
     const wordCard = document.createElement("div");
 
     wordCard.innerHTML = `
@@ -132,15 +132,24 @@ function displayWordsByLevels(words) {
 
 const displayWordByDetails = (word) => {
 
-  // console.log(word);
+  console.log(word);
+
   document.getElementById("video_details").showModal();
   const detailsContainer = document.getElementById("details-container");
 
   detailsContainer.innerHTML=`
 
+  <div class =" pl-2 py-2 border border-1 border-[#EDF7FF] rounded-xl  ">
+  <h2 class ="">${word.word}</h2>
+  <p class = "">Meaning : ${word.meaning}</p>
+  <p class = "">Pronunciation : ${word.pronunciation}</p>
+  <h2 class="">Example</h2>
+  <p class>${word.sentence}</p>
+  <h2 class="">সমার্থক শব্দ গুলো</h2>
+  <p class ="" >${word.synonyms}</p>
+  </div>
 
-  
-  `
+  `;
 
 
 }
