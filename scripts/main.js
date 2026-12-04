@@ -16,6 +16,24 @@ function loadWordsByLevels(id) {
     .then((res) => displayWordsByLevels(res.data)); // words
 }
 
+
+
+// third function
+
+const loadWordByDetails = (wordId) =>{
+
+  console.log(wordId);
+
+  const url = `https://openapi.programming-hero.com/api/word/${wordId}`;
+
+  fetch(url)
+  .then((res) => res.json())
+  .then((res) =>displayWordByDetails(res.data))
+  .catch((error) => console.log(error));
+
+
+}
+
 // object of category api
 // {
 //     "id": 101,
@@ -74,6 +92,8 @@ function displayWordsByLevels(words) {
   wordContainer.innerHTML = "";
 
   for (let word of words) {
+
+    console.log(word);
     const wordCard = document.createElement("div");
 
     wordCard.innerHTML = `
@@ -87,7 +107,7 @@ function displayWordsByLevels(words) {
 
     <div class="flex justify-between items-center w-full mt-auto">
 
-        <button class="btn btn-circle">
+        <button class="btn btn-circle" onclick = "loadWordByDetails('${word.id}') ">
             <img src="assets/fi-sr-info.png" alt="Information">
         </button>
 
@@ -106,5 +126,27 @@ function displayWordsByLevels(words) {
     wordContainer.append(wordCard);
   }
 }
+
+
+// third function display
+
+const displayWordByDetails = (word) => {
+
+  // console.log(word);
+  document.getElementById("video_details").showModal();
+  const detailsContainer = document.getElementById("details-container");
+
+  detailsContainer.innerHTML=`
+
+
+  
+  `
+
+
+}
+
+
+
+
 
 loadCategroies();

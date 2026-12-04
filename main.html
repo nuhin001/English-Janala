@@ -130,7 +130,8 @@
             <div id="word-container" class="grid lg:grid-cols-3 bg-[#F8F8F8] rounded  ">
                 <!-- Dynamic vocabulary cards will appear here  -->
 
-                <div class=" col-span-full  min-h-[315px] flex flex-col justify-center items-center text-center  p-20 rounded">
+                <div
+                    class=" col-span-full  min-h-[315px] flex flex-col justify-center items-center text-center  p-20 rounded">
                     <p class="text-[#79716B] font-normal text-sm mb-3">
                         আপনি এখনো কোন Lesson Select করেন ন
                     </p>
@@ -140,7 +141,26 @@
                 </div>
             </div>
 
-          
+
+            <!-- Open the modal using ID.showModal() method -->
+            <button class="btn" onclick="document.getElementById('video_details').showModal()">open modal demo</button>
+            <dialog id="video_details" class="modal">
+                <div class="modal-box">
+
+                    <div id="details-container"></div>
+                    <!-- <h3 class="text-lg font-bold">Hello!</h3>
+                    <p class="py-4">Press ESC key or click the button below to close</p> -->
+
+                    <div class="modal-action">
+                        <form method="dialog">
+                            <!-- if there is a button in form, it will close the modal -->
+                            <button class="btn">Close</button>
+                        </form>
+                    </div>
+                </div>
+            </dialog>
+
+
 
         </section>
 
