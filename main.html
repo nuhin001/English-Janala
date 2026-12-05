@@ -8,6 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="main.css">
     <!-- google font -->
 
     <!-- hind siliguri font -->
@@ -54,12 +55,13 @@
                 </div>
 
                 <div class="flex-none gap-4">
-                    <button class="btn btn-outline btn-primary">
-                        <img class="" src="assets/fa-circle-question.png" alt="" />FAQ
-                    </button>
-                    <button class="btn btn-outline btn-primary">
-                        <img class="" src="assets/fa-book-open.png" alt="" />Learn
-                    </button>
+
+                    <a href="#faq-section" class="btn btn-outline btn-primary"><img class=""
+                            src="assets/fa-circle-question.png" alt="" />FAQ</a>
+
+                    <a href="#lesson-section" class="btn btn-outline btn-primary"><img class="" src="assets/fa-book-open.png"
+                            alt="" />Learn</a>
+
                     <button id="logout-btn" class="btn btn-outline btn-primary">
                         <img class="" src="assets/fa-arrow-right-from-bracket.png" alt="" />Logout
                     </button>
@@ -92,7 +94,7 @@
 
     <main>
         <!-- lesson section -->
-        <section class="my-52 mx-20">
+        <section id="lesson-section" class="my-52 mx-20">
             <h2 class="text-center mb-10 font-bold text-4xl">
                 <span class="text-[#00BCFF]">Let's</span>Learn Vocabularies
             </h2>
@@ -143,7 +145,9 @@
 
 
             <!-- Open the modal using ID.showModal() method -->
-            <button class="btn" onclick="document.getElementById('video_details').showModal()">open modal demo</button>
+             
+             <!-- just hiding the button -->
+            <!-- <button class="btn" onclick="document.getElementById('video_details').showModal()">open modal demo</button> -->
             <dialog id="video_details" class="modal">
                 <div class="modal-box">
 
@@ -162,14 +166,14 @@
                 </div>
             </dialog>
 
-           
+
 
 
 
         </section>
 
         <!-- faq section -->
-        <section class="my-52 mx-20">
+        <section id="faq-section" class="my-52 mx-20">
             <h2 class="text-[#18181B] font-bold text-4xl text-center mb-20">
                 <span class="text-[#00BCFF]">Frequently</span> Asked Questions
             </h2>
