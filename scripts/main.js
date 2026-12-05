@@ -11,6 +11,11 @@ function loadCategroies() {
 // second function
 
 function loadWordsByLevels(id) {
+
+
+  //show spinner
+  document.getElementById("loading-spinner").classList.remove("hidden");
+
   fetch(`https://openapi.programming-hero.com/api/level/${id}`)
     .then((res) => res.json())
     .then((res) =>{
@@ -27,7 +32,19 @@ function loadWordsByLevels(id) {
 
 
 
-    });
+    })
+    .catch((error) => {
+
+      console.log(error);
+
+    })
+
+    .finally(() => {
+
+      // hide spinner
+      document.getElementById("loading-spinner").classList.add("hidden")
+
+    })
 }
 
 

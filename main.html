@@ -59,8 +59,8 @@
                     <a href="#faq-section" class="btn btn-outline btn-primary"><img class=""
                             src="assets/fa-circle-question.png" alt="" />FAQ</a>
 
-                    <a href="#lesson-section" class="btn btn-outline btn-primary"><img class="" src="assets/fa-book-open.png"
-                            alt="" />Learn</a>
+                    <a href="#lesson-section" class="btn btn-outline btn-primary"><img class=""
+                            src="assets/fa-book-open.png" alt="" />Learn</a>
 
                     <button id="logout-btn" class="btn btn-outline btn-primary">
                         <img class="" src="assets/fa-arrow-right-from-bracket.png" alt="" />Logout
@@ -125,28 +125,36 @@
 
             </div> -->
 
-            <!-- button section   (category container)-->
+            <!-- button section (category container)-->
             <div id="category-container" class="container flex justify-center gap-5 mb-10 "></div>
 
-            <!-- form section -->
-            <div id="word-container" class="grid lg:grid-cols-3 bg-[#F8F8F8] rounded  ">
-                <!-- Dynamic vocabulary cards will appear here  -->
+            <!-- load spinner -->
 
-                <div
-                    class=" col-span-full  min-h-[315px] flex flex-col justify-center items-center text-center  p-20 rounded">
-                    <p class="text-[#79716B] font-normal text-sm mb-3">
-                        আপনি এখনো কোন Lesson Select করেন ন
-                    </p>
-                    <h3 class="font-medium text-[34px] text-[#292524]">
-                        একটি Lesson Select করুন।
-                    </h3>
-                </div>
+            <div id="loading-spinner" class="text-center py-10 hidden">
+                <span class=" loading loadings-spinner loading-lg text-primary"></span>
+                <p class="mt-3">Loading Vocabulary...</p>
+            </div>
+
+            <!-- word container  -->
+            <div id="word-container" class="grid lg:grid-cols-3 bg-[#F8F8F8] rounded  ">
+
+                <!-- Dynamic vocabulary cards will appear here  -->
+            <div
+                class=" col-span-full  min-h-[315px] flex flex-col justify-center items-center text-center  p-20 rounded">
+                <p class="text-[#79716B] font-normal text-sm mb-3">
+                    আপনি এখনো কোন Lesson Select করেন ন
+                </p>
+                <h3 class="font-medium text-[34px] text-[#292524]">
+                    একটি Lesson Select করুন।
+                </h3>
+            </div>
+
             </div>
 
 
             <!-- Open the modal using ID.showModal() method -->
-             
-             <!-- just hiding the button -->
+
+            <!-- just hiding the button -->
             <!-- <button class="btn" onclick="document.getElementById('video_details').showModal()">open modal demo</button> -->
             <dialog id="video_details" class="modal">
                 <div class="modal-box">
