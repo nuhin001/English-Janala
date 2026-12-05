@@ -13,11 +13,25 @@ function loadCategroies() {
 function loadWordsByLevels(id) {
   fetch(`https://openapi.programming-hero.com/api/level/${id}`)
     .then((res) => res.json())
-    .then((res) => displayWordsByLevels(res.data)); // words
+    .then((res) =>{
+
+      let words = res.data;  // words
+
+      // Temporary testing: simulate an empty Lesson-2 & 7
+
+      if(id == 2 || id == 7) {
+
+        words = [];
+      }
+      displayWordsByLevels(words);
+
+
+
+    });
 }
 
 
-
+// displayWordsByLevels(res.data)
 // third function
 
 const loadWordByDetails = (wordId) =>{
@@ -91,6 +105,21 @@ function displayWordsByLevels(words) {
 
   wordContainer.innerHTML = "";
 
+
+  if(words.length === 0) {
+
+    wordContainer.innerHTML = `
+    <div class="col-span-full flex flex-col justify-center items-center text-center py-16">
+     <img src="assets/alert-error.png" alt="" srcset="">
+     <p class= "font-normal  text-sm text-[#79716B] mb-4 ">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+     <h2 class = "font-medium text-4xl text-[#292524]">নেক্সট Lesson এ যান</h2>
+
+
+    </div>
+
+    `
+  }
+
   for (let word of words) {
 
     // console.log(word);
@@ -139,14 +168,14 @@ const displayWordByDetails = (word) => {
 
   detailsContainer.innerHTML=`
 
-  <div class =" pl-2 py-2 border border-1 border-[#EDF7FF] rounded-xl  ">
-  <h2 class ="">${word.word}</h2>
-  <p class = "">Meaning : ${word.meaning}</p>
+  <div class =" pl-2 py-2 border border-1 mb-1 border-[#EDF7FF] rounded-xl  ">
+  <h2 class ="font-semibold text-4xl mb-1">${word.word}</h2>
+  <p class = "font-semibold text-2xl mb-1">Meaning : ${word.meaning}</p>
   <p class = "">Pronunciation : ${word.pronunciation}</p>
-  <h2 class="">Example</h2>
-  <p class>${word.sentence}</p>
-  <h2 class="">সমার্থক শব্দ গুলো</h2>
-  <p class ="" >${word.synonyms}</p>
+  <h2 class="font-semibold text-2xl mt-1 mb-1">Example</h2>
+  <p class=" font-normal text-2xl">${word.sentence}</p>
+  <h2 class="font-medium text-2xl mt-1 mb-1">সমার্থক শব্দ গুলো</h2>
+  <p class ="font-normal text-xl mt-1 " >${word.synonyms}</p>
   </div>
 
   `;
