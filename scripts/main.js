@@ -157,7 +157,7 @@ function displayWordsByLevels(words) {
             <img src="assets/fi-sr-info.png" alt="Information">
         </button>
 
-        <button class="btn btn-circle">
+        <button class="btn btn-circle onclick="">
             <img src="assets/fi-sr-volume.png" alt="Volume">
         </button>
 
